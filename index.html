@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urban Cuts | Barber Shop in Stockholm</title>
+  <meta name="description" content="Urban Cuts: sharp haircuts and clean beard work in a relaxed neighbourhood barber shop in Stockholm.">
+  <meta name="theme-color" content="#161616">
+
+  <!-- Fonts: Cormorant Garamond for headings, Jost for text. The site falls back to system fonts if offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Connects the design file -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Connects the behaviour file. "defer" = run after the page has loaded -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="logo" aria-label="Urban Cuts, back to top"><span class="logo-mark" aria-hidden="true"></span>Urban Cuts</a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav aria-label="Main">
+        <ul id="menu">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact" class="button small">Book now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Barber shop &middot; Stockholm &middot; Since 2018</p>
+          <h1>Sharp cuts.<br><em>Clean lines.</em></h1>
+          <p class="hero-lead">A neighbourhood barber shop for people who care how they look. Walk in, sit down, and leave feeling like yourself, only better.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="button">Book your cut</a>
+            <a href="#services" class="button ghost">See prices</a>
+          </div>
+          <ul class="hero-stats" aria-label="Quick facts">
+            <li><strong>8+</strong><span>Years in the chair</span></li>
+            <li><strong>3</strong><span>Expert barbers</span></li>
+            <li><strong>4.9</strong><span>Average rating</span></li>
+          </ul>
+        </div>
+        <div class="hero-media">
+          <img src="images/hero.svg" width="800" height="1000" alt="Illustration of a barber pole">
+          <div class="hero-badge">
+            <span>Walk-ins</span>
+            <strong>Welcome</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="pole-stripe" aria-hidden="true"></div>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Services</p>
+          <h2>Simple prices. No surprises.</h2>
+          <p class="lead">Every visit includes a consultation, a hot towel and styling advice.</p>
+        </header>
+        <div class="cards">
+          <article class="card service">
+            <div class="service-top">
+              <h3>Classic Haircut</h3>
+              <span class="duration">45 min</span>
+            </div>
+            <p>Consultation, precise scissor and clipper work, and a neat finish with styling.</p>
+            <div class="service-bottom">
+              <span class="price">350 kr</span>
+              <a href="#contact" class="text-link" data-service="Classic Haircut">Book this</a>
+            </div>
+          </article>
+          <article class="card service featured">
+            <span class="tag">Most popular</span>
+            <div class="service-top">
+              <h3>Cut and Beard</h3>
+              <span class="duration">75 min</span>
+            </div>
+            <p>Our full service: the haircut and beard trim together, finished with a hot towel.</p>
+            <div class="service-bottom">
+              <span class="price">550 kr</span>
+              <a href="#contact" class="text-link" data-service="Cut and Beard">Book this</a>
+            </div>
+          </article>
+          <article class="card service">
+            <div class="service-top">
+              <h3>Beard Trim</h3>
+              <span class="duration">30 min</span>
+            </div>
+            <p>Shaped and lined up with a straight razor, finished with a hot towel and oil.</p>
+            <div class="service-bottom">
+              <span class="price">250 kr</span>
+              <a href="#contact" class="text-link" data-service="Beard Trim">Book this</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="alt">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">About us</p>
+          <h2>A good haircut should never feel rushed.</h2>
+          <p>Urban Cuts opened in 2018 with one idea: take the time to get it right. Every visit starts with a short chat about what you want, so you leave with a cut that suits you.</p>
+          <p>Our barbers are trained in classic scissor and clipper work, and we keep the shop relaxed, friendly and spotless.</p>
+          <a href="#contact" class="button ghost">Visit the shop</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Open since</dt><dd>2018</dd></div>
+          <div><dt>Barbers</dt><dd>Three, all trained in classic cutting</dd></div>
+          <div><dt>Walk-ins</dt><dd>Welcome whenever a chair is free</dd></div>
+          <div><dt>Products</dt><dd>Quality pomades, oils and balms for sale</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Gallery</p>
+          <h2>Tools of the trade.</h2>
+          <p class="lead">A look at the tools and the shop. Click an image to see it larger.</p>
+        </header>
+        <div class="gallery">
+          <button class="gallery-item" type="button"><img src="images/gallery-1.svg" width="600" height="600" alt="Scissors" loading="lazy"></button>
+          <button class="gallery-item" type="button"><img src="images/gallery-2.svg" width="600" height="600" alt="Straight razor" loading="lazy"></button>
+          <button class="gallery-item" type="button"><img src="images/gallery-3.svg" width="600" height="600" alt="Comb" loading="lazy"></button>
+          <button class="gallery-item" type="button"><img src="images/gallery-4.svg" width="600" height="600" alt="Shaving brush" loading="lazy"></button>
+          <button class="gallery-item" type="button"><img src="images/gallery-5.svg" width="600" height="600" alt="Barber pole" loading="lazy"></button>
+          <button class="gallery-item" type="button"><img src="images/gallery-6.svg" width="600" height="600" alt="Barber chair" loading="lazy"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX: opened by script.js when a gallery image is clicked -->
+    <dialog class="lightbox" aria-label="Image viewer">
+      <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+      <button class="lightbox-nav prev" type="button" aria-label="Previous image">&#8249;</button>
+      <figure>
+        <img src="" alt="">
+        <figcaption></figcaption>
+      </figure>
+      <button class="lightbox-nav next" type="button" aria-label="Next image">&#8250;</button>
+    </dialog>
+
+    <!-- TESTIMONIALS -->
+    <section id="reviews" class="alt">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Reviews</p>
+          <h2>What customers say.</h2>
+        </header>
+        <div class="cards">
+          <blockquote class="card quote">
+            <p>Best haircut I have had in years. They listened and took their time.</p>
+            <footer>Erik L.</footer>
+          </blockquote>
+          <blockquote class="card quote">
+            <p>Clean shop, friendly team, and my beard has never looked this sharp.</p>
+            <footer>Marcus T.</footer>
+          </blockquote>
+          <blockquote class="card quote">
+            <p>I booked online and was in the chair five minutes after arriving.</p>
+            <footer>Daniel R.</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <p class="eyebrow">Contact</p>
+          <h2>Book your visit.</h2>
+          <p class="lead">Send us a message and we will confirm your time.</p>
+          <dl class="info-list">
+            <div>
+              <dt>Address</dt>
+              <dd>24 Market Street, Stockholm</dd>
+            </div>
+            <div>
+              <dt>Opening hours</dt>
+              <dd>Mon to Fri 9:00 to 18:00<br>Saturday 10:00 to 16:00<br>Sunday closed</dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href="tel:+46000000000">+46 00 000 00 00</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:hello@urbancuts.example">hello@urbancuts.example</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- novalidate turns off the browser's own checks so our JavaScript does it -->
+        <form id="contact-form" class="form-card" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name">
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email">
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="service">Service</label>
+            <select id="service" name="service">
+              <option value="">Choose a service</option>
+              <option>Classic Haircut</option>
+              <option>Beard Trim</option>
+              <option>Cut and Beard</option>
+            </select>
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Preferred day and time, or anything we should know"></textarea>
+            <span class="error"></span>
+          </div>
+          <button type="submit" class="button full">Send request</button>
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true"></span>Urban Cuts</a>
+        <p>Sharp cuts and clean beard work in a relaxed neighbourhood shop.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <ul>
+          <li>24 Market Street, Stockholm</li>
+          <li>Mon to Fri 9:00 to 18:00</li>
+          <li>Sat 10:00 to 16:00</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+46000000000">+46 00 000 00 00</a></li>
+          <li><a href="mailto:hello@urbancuts.example">hello@urbancuts.example</a></li>
+          <li><a href="#contact">Book an appointment</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> Urban Cuts. A fictional shop made for practice.</p>
+      <a href="#top" class="back-to-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+</body>
+</html>
