@@ -35,6 +35,12 @@ document.addEventListener("click", (event) => {
   if (menu.classList.contains("open") && !header.contains(event.target)) setMenu(false);
 });
 
+// Close the mobile menu if the screen becomes wide (e.g. phone rotated, window resized).
+// 861px matches the "max-width: 860px" mobile-menu breakpoint in style.css.
+window.matchMedia("(min-width: 861px)").addEventListener("change", (event) => {
+  if (event.matches) setMenu(false);
+});
+
 // 2. HEADER ON SCROLL: adds a border and darker background once the page is scrolled
 function updateHeader() {
   header.classList.toggle("scrolled", window.scrollY > 10);
@@ -43,14 +49,19 @@ window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
 
 // 3. ACTIVE NAV LINK: highlights the menu link for the section on screen
+// The hero has no id, so when it is on screen no link matches and the highlight is cleared.
 const navLinks = menu.querySelectorAll("a:not(.button)");
-const sections = document.querySelectorAll("main section[id]");
+const sections = document.querySelectorAll("main section");
 
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (!entry.isIntersecting) return;
+    const target = entry.target.id ? "#" + entry.target.id : null;
     navLinks.forEach((link) => {
-      link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+      const isActive = link.getAttribute("href") === target;
+      link.classList.toggle("active", isActive);
+      if (isActive) link.setAttribute("aria-current", "true");   // tells screen readers which section is shown
+      else link.removeAttribute("aria-current");
     });
   });
 }, { rootMargin: "-45% 0px -50% 0px" });   // "on screen" = crossing the middle of the window
