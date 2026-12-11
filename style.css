@@ -9,6 +9,21 @@
    7. Cards           14. Responsive
    ========================================================= */
 
+/* 0. FONTS: stored in /fonts, so no requests go to Google (GDPR + speed).
+   Both are variable fonts: one file covers all the weights we use. */
+@font-face {
+  font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500 600; font-display: swap;
+  src: url("fonts/cormorant-garamond.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("fonts/cormorant-garamond-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Jost"; font-style: normal; font-weight: 300 500; font-display: swap;
+  src: url("fonts/jost.woff2") format("woff2");
+}
+
 /* 1. VARIABLES: change a colour here and the whole site follows */
 :root {
   /* Charcoal base */
@@ -70,6 +85,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   padding: 0.6rem 1rem; background: var(--gold); color: var(--bg); border-radius: 6px; font-weight: 600;
 }
 .skip-link:focus { top: 1rem; }
+
+/* Screen-reader-only text */
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Demo notice at the very top (not sticky, so it never covers content) */
+.demo-bar {
+  margin: 0; padding: 0.55rem 1.25rem; text-align: center;
+  background: var(--deep); border-bottom: 1px solid var(--line);
+  color: #cfc9bf; font-size: 0.8rem; line-height: 1.5;
+}
+.demo-bar a { color: var(--gold-light); text-underline-offset: 3px; white-space: nowrap; }
+.demo-bar a:hover { color: var(--text); }
 
 /* 3. LAYOUT HELPERS */
 .container { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
@@ -139,7 +169,8 @@ section { padding: 6.5rem 0; }
   border-bottom: 1px solid transparent; transition: border-color 0.3s, background 0.3s;
 }
 .site-header.scrolled { background: rgba(var(--bg-rgb), 0.92); border-bottom-color: var(--line); }
-.nav { display: flex; justify-content: space-between; align-items: center; height: var(--header-h); }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; height: var(--header-h); }
+.nav nav { margin-left: auto; }
 .logo {
   display: inline-flex; align-items: center; gap: 0.7rem;
   font-family: var(--font-head); font-size: 1.7rem; font-weight: 600; letter-spacing: 0.02em; text-decoration: none;
@@ -148,9 +179,9 @@ section { padding: 6.5rem 0; }
   width: 14px; height: 28px; border-radius: 7px; box-shadow: 0 0 0 2px var(--gold);
   background: repeating-linear-gradient(-45deg, var(--red) 0 5px, #fff 5px 10px, var(--blue) 10px 15px, #fff 15px 20px);
 }
-#menu { display: flex; align-items: center; gap: 2rem; list-style: none; }
+#menu { display: flex; align-items: center; gap: 1.75rem; list-style: none; }
 #menu a:not(.button) {
-  position: relative; padding: 0.4rem 0; color: var(--muted);
+  position: relative; white-space: nowrap; padding: 0.4rem 0; color: var(--muted);
   font-size: 0.75rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: color 0.2s;
 }
 #menu a:not(.button)::after {
@@ -159,6 +190,16 @@ section { padding: 6.5rem 0; }
 }
 #menu a:not(.button):hover, #menu a.active { color: var(--text); }
 #menu a:not(.button):hover::after, #menu a.active::after { transform: scaleX(1); }
+
+/* Language switch + hamburger sit together on the right */
+.nav-tools { display: flex; align-items: center; gap: 0.75rem; }
+.lang {
+  display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0 0.6rem;
+  border: 1px solid var(--line); border-radius: 999px; text-decoration: none;
+  color: var(--text); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em;
+  transition: border-color 0.2s, color 0.2s;
+}
+.lang:hover { border-color: var(--gold); color: var(--gold-light); }
 
 /* Hamburger button: three lines drawn with one span and its ::before/::after */
 .nav-toggle {
@@ -179,27 +220,27 @@ section { padding: 6.5rem 0; }
 
 /* 6. HERO */
 .hero {
-  position: relative; overflow: hidden; padding: 5rem 0 6rem;
+  position: relative; overflow: hidden; padding: 3.5rem 0 5rem;
   background:
     radial-gradient(ellipse 60% 50% at 85% 20%, rgba(var(--gold-rgb), 0.12), transparent 70%),
     radial-gradient(ellipse 50% 60% at 0% 100%, rgba(var(--gold-rgb), 0.05), transparent 70%);
 }
 .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4rem; align-items: center; }
-.hero h1 { font-size: clamp(3.2rem, 8vw, 6.2rem); font-weight: 600; line-height: 1; margin-bottom: 1.75rem; }
+.hero h1 { font-size: clamp(3.2rem, 7vw, 5.4rem); font-weight: 600; line-height: 1; margin-bottom: 1.5rem; }
 .hero h1 em { font-style: italic; font-weight: 500; color: var(--gold); }
-.hero-lead { color: var(--muted); font-size: 1.2rem; font-weight: 300; max-width: 33rem; margin-bottom: 2.25rem; }
+.hero-lead { color: var(--muted); font-size: 1.2rem; font-weight: 300; max-width: 33rem; margin-bottom: 2rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
 /* Grid instead of wrapping flex, so the three facts always stay on one even row */
 .hero-stats {
   display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1rem 2.75rem; list-style: none;
-  margin-top: 3.25rem; padding-top: 2rem; border-top: 1px solid var(--line);
+  margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
 }
-.hero-stats strong { display: block; font-family: var(--font-head); font-size: 2.5rem; font-weight: 500; color: var(--text); line-height: 1.1; }
+.hero-stats strong { display: block; font-family: var(--font-head); font-size: 2.1rem; font-weight: 500; color: var(--text); line-height: 1.1; }
 .hero-stats span { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; }
 
-.hero-media { position: relative; }
+.hero-media { position: relative; width: min(100%, 440px); justify-self: end; }
 .hero-media img {
-  width: 100%; max-height: 600px; object-fit: cover;
+  width: 100%;
   border-radius: var(--radius); border: 1px solid rgba(var(--gold-rgb), 0.5); box-shadow: var(--shadow);
 }
 .hero-media::before {
@@ -246,6 +287,30 @@ section { padding: 6.5rem 0; }
   padding: 0.3rem 0.9rem; border-radius: var(--radius);
   background: var(--gold); color: var(--on-gold); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
 }
+
+/* Full price list: name left, time and price right, dotted line between */
+.price-list {
+  margin-top: 3rem; padding: 2rem 2.25rem; border-radius: var(--radius);
+  border: 1px solid var(--line); background: linear-gradient(180deg, var(--surface), var(--bg));
+}
+.price-list h3 { margin-bottom: 1rem; }
+.price-list ul { list-style: none; }
+.price-list li {
+  display: grid; grid-template-columns: 1fr auto auto; align-items: baseline; gap: 1.5rem;
+  padding: 1rem 0; border-bottom: 1px dotted #3d3a35;
+}
+.price-list li:last-child { border-bottom: 0; }
+.pl-name { font-size: 1.05rem; color: var(--text); }
+.pl-name small { display: block; color: var(--muted); font-size: 0.88rem; }
+.pl-time { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.pl-price { min-width: 5ch; text-align: right; font-family: var(--font-head); font-size: 1.7rem; font-weight: 500; color: var(--gold); line-height: 1; }
+.price-note { margin-top: 1rem; color: var(--muted); font-size: 0.9rem; }
+
+/* HOW IT WORKS: three numbered steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; list-style: none; counter-reset: none; }
+.steps li { padding: 2rem 2rem 2.25rem; border-top: 1px solid rgba(var(--gold-rgb), 0.5); background: var(--bg); border-radius: 0 0 var(--radius) var(--radius); }
+.step-no { display: block; margin-bottom: 1rem; font-family: var(--font-head); font-size: 3rem; font-style: italic; font-weight: 500; line-height: 1; color: var(--gold); }
+.steps p { color: var(--muted); }
 
 /* 9. ABOUT */
 .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: center; }
@@ -297,7 +362,11 @@ section { padding: 6.5rem 0; }
 }
 .quote p { color: var(--text); font-family: var(--font-head); font-size: 1.45rem; font-style: italic; font-weight: 500; line-height: 1.4; }
 .quote footer { margin-top: 1.5rem; color: var(--gold); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; }
-.quote footer::before { content: "\2605\2605\2605\2605\2605"; display: block; margin-bottom: 0.25rem; letter-spacing: 0.15em; }
+.example-note {
+  display: inline-block; margin-top: 0.25rem; padding: 0.6rem 0.9rem;
+  border: 1px dashed rgba(var(--gold-rgb), 0.5); border-radius: var(--radius);
+  color: #cfc9bf; font-size: 0.9rem; line-height: 1.5;
+}
 
 /* 12. CONTACT AND FORM */
 .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 5rem; align-items: start; }
@@ -308,7 +377,25 @@ section { padding: 6.5rem 0; }
 .info-list a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color 0.2s, color 0.2s; }
 .info-list a:hover { color: var(--gold-light); border-color: var(--gold); }
 
-.form-card { padding: 2.5rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.small-note { display: inline-block; margin-top: 0.3rem; font-size: 0.88rem; color: #8f897f; }
+.map-card {
+  position: relative; display: block; margin-top: 2.5rem; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none;
+  transition: border-color 0.2s;
+}
+.map-card img { width: 100%; }
+.map-link {
+  display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0.75rem 1.1rem;
+  background: var(--bg); border-top: 1px solid var(--line);
+  color: var(--gold-light); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.map-card:hover { border-color: var(--gold); }
+.map-card:hover .map-link { color: var(--text); }
+.form-title { margin-bottom: 1.25rem; }
+.privacy { margin-top: 0.9rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
+/* Honeypot: moved off screen, people never see it */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-card { position: relative; padding: 2.5rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
 .field { margin-bottom: 1rem; }
 label { display: block; margin-bottom: 0.45rem; color: var(--muted); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; }
 input, select, textarea {
@@ -342,7 +429,12 @@ textarea { resize: vertical; min-height: 120px; }
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
   padding-top: 1.75rem; padding-bottom: 1.75rem; border-top: 1px solid var(--line); font-size: 0.875rem;
 }
+.footer-bottom a { color: inherit; }
+.footer-bottom a:hover { color: var(--gold); }
 .back-to-top { text-decoration: none; }
+
+/* Mobile action bar: hidden on desktop, shown on phones (see 14) */
+.mobile-bar { display: none; }
 .back-to-top:hover { color: var(--gold); }
 
 /* Fade-in on scroll: script.js adds .reveal, then .visible when the element comes into view */
@@ -364,10 +456,11 @@ textarea { resize: vertical; min-height: 120px; }
   /* An odd last review card fills the row instead of sitting alone in half of it */
   .cards > .quote:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr; }
 }
 
-/* Mobile menu (860px and narrower) */
-@media (max-width: 860px) {
+/* Mobile menu (1080px and narrower: below that the full menu gets cramped) */
+@media (max-width: 1080px) {
   .nav-toggle { display: block; }
   #menu {
     position: absolute; top: var(--header-h); left: 0; right: 0;
@@ -385,6 +478,22 @@ textarea { resize: vertical; min-height: 120px; }
   #menu a:not(.button) { display: block; padding: 1.1rem 0; font-size: 0.8rem; }
   #menu a:not(.button)::after { display: none; }
   #menu .button { width: 100%; padding: 0.95rem; }
+  .nav nav { margin-left: 0; }
+}
+
+/* Phones and tablets: the menu is hidden, so Call + Book get their own bar */
+@media (max-width: 1080px) {
+  /* Call + Book always reachable at the bottom of the screen */
+  .mobile-bar {
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 0.6rem;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: 0.6rem max(1rem, calc((100% - 560px) / 2)) calc(0.6rem + env(safe-area-inset-bottom));
+    background: rgba(var(--bg-rgb), 0.96); border-top: 1px solid var(--line);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .mobile-bar .button { min-height: 48px; padding: 0.8rem 1rem; }
+  .mobile-bar .button.ghost { background: var(--bg); }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 }
 
 /* Phone (600px and narrower) */
@@ -400,9 +509,9 @@ textarea { resize: vertical; min-height: 120px; }
   .lead, .hero-lead { font-weight: 400; font-size: 1.05rem; }
   .hero-actions .button { flex: 1 1 100%; }
   .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; }
-  .hero-stats strong { font-size: 1.75rem; }
+  .hero-stats strong { font-size: 1.45rem; }
   .hero-stats span { display: block; font-size: 0.65rem; letter-spacing: 0.12em; line-height: 1.5; }
-  .hero-media { width: 100%; }
+  .hero-media { width: min(100%, 300px); justify-self: center; }
   .hero-badge { left: 1rem; bottom: 1rem; }
   .hero-media::before { display: none; }
   .cards { grid-template-columns: 1fr; }
@@ -412,8 +521,15 @@ textarea { resize: vertical; min-height: 120px; }
   .facts { padding: 0.5rem 1.5rem; }
   .gallery { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
   .info-list { grid-template-columns: 1fr; }
+  .price-list { padding: 1.5rem 1.25rem; }
+  .price-list li { grid-template-columns: 1fr auto; gap: 0.25rem 1rem; }
+  .pl-time { grid-column: 1; grid-row: 2; }
+  .pl-price { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .steps li { padding: 1.5rem; }
+  .demo-bar { font-size: 0.75rem; padding: 0.5rem 1rem; }
   .form-card { padding: 1.5rem; }
-  .footer-grid { grid-template-columns: 1fr; gap: 2rem; padding-top: 3rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; padding-top: 3rem; padding-bottom: 2.5rem; }
+  .footer-bottom { padding-top: 1.5rem; padding-bottom: 1.5rem; }
   .lightbox { padding: 1rem; gap: 0.5rem; }
   .lightbox-nav { position: absolute; bottom: 1.5rem; }
   .lightbox-nav.prev { left: calc(50% - 60px); }

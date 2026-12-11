@@ -4,7 +4,39 @@
 // 2. Header on scroll    6. Fade-in on scroll
 // 3. Active nav link     7. Form validation
 // 4. "Book this" links   8. Footer year
+//                        9. Today's opening hours
 // =========================================================
+
+// LANGUAGE: index.html is English, sv/index.html is Swedish.
+// Every text that JavaScript writes is listed here in both languages.
+const SV = document.documentElement.lang === "sv";
+const T = SV ? {
+  openMenu: "Öppna menyn",
+  closeMenu: "Stäng menyn",
+  of: "av",
+  errName: "Skriv ditt namn (minst 2 tecken).",
+  errEmail: "Skriv en giltig e-postadress, till exempel namn@exempel.se.",
+  errService: "Välj en tjänst i listan.",
+  errMessage: "Skriv vilken dag och tid som passar (minst 10 tecken).",
+  fixFields: "Rätta de markerade fälten.",
+  thanks: (name) => `Tack, ${name}! (Demo: på den riktiga sajten skickas din förfrågan till salongen och du får en bekräftelse via e-post.)`,
+  today: "Öppet i dag",
+  closedToday: "Stängt i dag",
+  opensMonday: "Öppnar mån 9:00",
+} : {
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  of: "of",
+  errName: "Please enter your name (at least 2 characters).",
+  errEmail: "Please enter a valid email address, like name@example.com.",
+  errService: "Please choose a service from the list.",
+  errMessage: "Tell us which day and time suit you (at least 10 characters).",
+  fixFields: "Please fix the highlighted fields.",
+  thanks: (name) => `Thanks, ${name}! (Demo: on the real site your request is sent to the shop and you get a confirmation email.)`,
+  today: "Open today",
+  closedToday: "Closed today",
+  opensMonday: "Opens Mon 9:00",
+};
 
 const header = document.querySelector(".site-header");
 const toggle = document.querySelector(".nav-toggle");
@@ -14,7 +46,7 @@ const menu = document.querySelector("#menu");
 function setMenu(open) {
   menu.classList.toggle("open", open);              // adds or removes the "open" class
   toggle.setAttribute("aria-expanded", open);       // tells screen readers the state
-  toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  toggle.setAttribute("aria-label", open ? T.closeMenu : T.openMenu);
 }
 
 toggle.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
@@ -36,8 +68,8 @@ document.addEventListener("click", (event) => {
 });
 
 // Close the mobile menu if the screen becomes wide (e.g. phone rotated, window resized).
-// 861px matches the "max-width: 860px" mobile-menu breakpoint in style.css.
-window.matchMedia("(min-width: 861px)").addEventListener("change", (event) => {
+// 1081px matches the "max-width: 1080px" mobile-menu breakpoint in style.css.
+window.matchMedia("(min-width: 1081px)").addEventListener("change", (event) => {
   if (event.matches) setMenu(false);
 });
 
@@ -90,7 +122,7 @@ function showImage(index) {
   const img = galleryImages[current];
   lightboxImg.src = img.src;
   lightboxImg.alt = img.alt;
-  lightboxCaption.textContent = `${img.alt} (${current + 1} of ${galleryImages.length})`;
+  lightboxCaption.textContent = `${img.alt} (${current + 1} ${T.of} ${galleryImages.length})`;
 }
 
 galleryImages.forEach((img, index) => {
@@ -118,7 +150,7 @@ lightbox.addEventListener("click", (event) => {
 lightbox.addEventListener("close", () => document.body.classList.remove("no-scroll"));
 
 // 6. FADE-IN ON SCROLL: sections fade in gently the first time they appear
-const revealItems = document.querySelectorAll(".section-head, .card, .about-grid > *, .gallery-item, .contact-grid > *");
+const revealItems = document.querySelectorAll(".section-head, .card, .price-list, .steps li, .about-grid > *, .gallery-item, .contact-grid > *");
 
 const revealObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach((entry) => {
@@ -137,7 +169,9 @@ revealItems.forEach((item) => {
 // 7. FORM VALIDATION
 const form = document.querySelector("#contact-form");
 const status = document.querySelector("#form-status");
-const fields = form.querySelectorAll("input, select, textarea");
+// The honeypot field is left out: people never see it, so it is never validated
+const fields = form.querySelectorAll(".field input, .field select, .field textarea");
+const honeypot = form.querySelector("#website");
 
 // Shows (or clears) the error text under a field
 function setError(field, message) {
@@ -151,16 +185,16 @@ function validate(field) {
   let message = "";
 
   if (field.name === "name" && value.length < 2) {
-    message = "Please enter your name (at least 2 characters).";
+    message = T.errName;
   }
   if (field.name === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-    message = "Please enter a valid email address.";
+    message = T.errEmail;
   }
   if (field.name === "service" && value === "") {
-    message = "Please choose a service.";
+    message = T.errService;
   }
   if (field.name === "message" && value.length < 10) {
-    message = "Please write at least 10 characters.";
+    message = T.errMessage;
   }
 
   setError(field, message);
@@ -179,6 +213,12 @@ fields.forEach((field) => {
 form.addEventListener("submit", (event) => {
   event.preventDefault();   // stop the page from reloading
 
+  // A bot filled in the hidden field: pretend it worked and do nothing
+  if (honeypot && honeypot.value !== "") {
+    form.reset();
+    return;
+  }
+
   let allValid = true;
   let firstBad = null;
   fields.forEach((field) => {
@@ -189,14 +229,15 @@ form.addEventListener("submit", (event) => {
   });
 
   if (!allValid) {
-    status.textContent = "Please fix the highlighted fields.";
+    status.textContent = T.fixFields;
     status.className = "form-status bad";
     firstBad.focus();
     return;
   }
 
-  // No server here, so we only show a thank-you message
-  status.textContent = "Thank you! We have received your request and will reply soon.";
+  // Demo: there is no server, so nothing is sent. Say so honestly.
+  const firstName = form.querySelector("#name").value.trim().split(" ")[0];
+  status.textContent = T.thanks(firstName);
   status.className = "form-status good";
   form.reset();
   fields.forEach((field) => field.removeAttribute("aria-invalid"));
@@ -204,3 +245,14 @@ form.addEventListener("submit", (event) => {
 
 // 8. FOOTER YEAR: always shows the current year
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+// 9. TODAY'S OPENING HOURS in the hero badge (the HTML shows weekday hours if JS is off)
+// 0 = Sunday ... 6 = Saturday. Keep in sync with the hours in the HTML and JSON-LD.
+const HOURS = [null, "9:00–18:00", "9:00–18:00", "9:00–18:00", "9:00–18:00", "9:00–18:00", "10:00–16:00"];
+const todayLabel = document.querySelector("#today-label");
+const todayHours = document.querySelector("#today-hours");
+if (todayLabel && todayHours) {
+  const hours = HOURS[new Date().getDay()];
+  todayLabel.textContent = hours ? T.today : T.closedToday;
+  todayHours.textContent = hours || T.opensMonday;
+}
