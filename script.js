@@ -5,6 +5,7 @@
 // 3. Active nav link     7. Form validation
 // 4. "Book this" links   8. Footer year
 //                        9. Today's opening hours
+//                       10. High-tech layer (gold dust, glow, open now)
 // =========================================================
 
 // LANGUAGE: index.html is English, sv/index.html is Swedish.
@@ -21,6 +22,7 @@ const T = SV ? {
   fixFields: "Rätta de markerade fälten.",
   thanks: (name) => `Tack, ${name}! (Demo: på den riktiga sajten skickas din förfrågan till salongen och du får en bekräftelse via e-post.)`,
   today: "Öppet i dag",
+  openNow: "Öppet nu",
   closedToday: "Stängt i dag",
   opensMonday: "Öppnar mån 9:00",
 } : {
@@ -34,6 +36,7 @@ const T = SV ? {
   fixFields: "Please fix the highlighted fields.",
   thanks: (name) => `Thanks, ${name}! (Demo: on the real site your request is sent to the shop and you get a confirmation email.)`,
   today: "Open today",
+  openNow: "Open now",
   closedToday: "Closed today",
   opensMonday: "Opens Mon 9:00",
 };
@@ -256,3 +259,76 @@ if (todayLabel && todayHours) {
   todayLabel.textContent = hours ? T.today : T.closedToday;
   todayHours.textContent = hours || T.opensMonday;
 }
+
+// 10. HIGH-TECH LAYER
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+// "Open now" with a pulsing dot while the shop is actually open
+const badge = document.querySelector(".hero-badge");
+if (badge && todayLabel) {
+  const hours = HOURS[new Date().getDay()];
+  if (hours) {
+    const [from, to] = hours.split("–").map((t) => { const [h, m] = t.split(":"); return +h * 60 + +m; });
+    const now = new Date().getHours() * 60 + new Date().getMinutes();
+    if (now >= from && now < to) { badge.classList.add("is-open"); todayLabel.textContent = T.openNow; }
+  }
+}
+
+// Gold glow that follows the mouse in the hero, and gold card edges where the mouse is
+if (fine && !calm) {
+  const heroEl = document.querySelector(".hero");
+  if (heroEl) heroEl.addEventListener("pointermove", (e) => {
+    const r = heroEl.getBoundingClientRect();
+    heroEl.style.setProperty("--mx", e.clientX - r.left + "px");
+    heroEl.style.setProperty("--my", e.clientY - r.top + "px");
+  });
+  document.querySelectorAll(".card, .price-list, .steps li, .facts, .gallery-item").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", e.clientX - r.left + "px");
+      el.style.setProperty("--my", e.clientY - r.top + "px");
+    });
+  });
+}
+
+// Gold dust drifting slowly upwards in the hero. Paused when the hero is off screen.
+const heroBox = document.querySelector(".hero");
+if (heroBox && !calm) {
+  const cv = document.createElement("canvas");
+  cv.className = "hero-dust";
+  cv.setAttribute("aria-hidden", "true");
+  heroBox.prepend(cv);
+  const ctx = cv.getContext("2d");
+  let W = 0, H = 0, motes = [], onScreen = true, running = false;
+  const build = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = heroBox.offsetWidth; H = heroBox.offsetHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(70, (W * H) / 16000));
+    motes = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: 0.6 + Math.random() * 1.6,
+      vy: 0.15 + Math.random() * 0.35, drift: Math.random() * Math.PI * 2, a: 0.25 + Math.random() * 0.55,
+    }));
+  };
+  const frame = () => {
+    if (!onScreen || document.hidden) { running = false; return; }
+    ctx.clearRect(0, 0, W, H);
+    for (const m of motes) {
+      m.y -= m.vy; m.drift += 0.01; m.x += Math.sin(m.drift) * 0.25;
+      if (m.y < -5) { m.y = H + 5; m.x = Math.random() * W; }
+      ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(220,199,161," + (m.a * (0.6 + 0.4 * Math.sin(m.drift * 2))).toFixed(3) + ")";
+      ctx.shadowColor = "rgba(220,199,161,.8)"; ctx.shadowBlur = 6;
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  };
+  const start = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  build(); start();
+  let rt = 0;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 200); });
+  document.addEventListener("visibilitychange", start);
+  new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; start(); }).observe(heroBox);
+}
+
