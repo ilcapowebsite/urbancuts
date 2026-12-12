@@ -260,7 +260,7 @@ if (todayLabel && todayHours) {
   todayHours.textContent = hours || T.opensMonday;
 }
 
-// 10. HIGH-TECH LAYER
+// 10. HIGH-TECH LAYER (calm speeds on purpose: the owner wanted slow, subtle motion)
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -275,14 +275,8 @@ if (badge && todayLabel) {
   }
 }
 
-// Gold glow that follows the mouse in the hero, and gold card edges where the mouse is
+// Soft gold card edges where the mouse is (the hero has no mouse glow, by request)
 if (fine && !calm) {
-  const heroEl = document.querySelector(".hero");
-  if (heroEl) heroEl.addEventListener("pointermove", (e) => {
-    const r = heroEl.getBoundingClientRect();
-    heroEl.style.setProperty("--mx", e.clientX - r.left + "px");
-    heroEl.style.setProperty("--my", e.clientY - r.top + "px");
-  });
   document.querySelectorAll(".card, .price-list, .steps li, .facts, .gallery-item").forEach((el) => {
     el.addEventListener("pointermove", (e) => {
       const r = el.getBoundingClientRect();
@@ -308,14 +302,14 @@ if (heroBox && !calm) {
     const n = Math.round(Math.min(70, (W * H) / 16000));
     motes = Array.from({ length: n }, () => ({
       x: Math.random() * W, y: Math.random() * H, r: 0.6 + Math.random() * 1.6,
-      vy: 0.15 + Math.random() * 0.35, drift: Math.random() * Math.PI * 2, a: 0.25 + Math.random() * 0.55,
+      vy: 0.05 + Math.random() * 0.12, drift: Math.random() * Math.PI * 2, a: 0.25 + Math.random() * 0.55,
     }));
   };
   const frame = () => {
     if (!onScreen || document.hidden) { running = false; return; }
     ctx.clearRect(0, 0, W, H);
     for (const m of motes) {
-      m.y -= m.vy; m.drift += 0.01; m.x += Math.sin(m.drift) * 0.25;
+      m.y -= m.vy; m.drift += 0.004; m.x += Math.sin(m.drift) * 0.1;
       if (m.y < -5) { m.y = H + 5; m.x = Math.random() * W; }
       ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(220,199,161," + (m.a * (0.6 + 0.4 * Math.sin(m.drift * 2))).toFixed(3) + ")";

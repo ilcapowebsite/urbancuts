@@ -549,13 +549,12 @@ textarea { resize: vertical; min-height: 120px; }
    ========================================================= */
 @property --beam { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 
-/* Hero: guldstoft (canvas från script.js) + ljussken som följer musen */
+/* Hero: guldstoft (canvas från script.js) + ett stilla, svagt sken */
 .hero { isolation: isolate; }
 .hero-dust { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(520px circle at var(--mx, 78%) var(--my, 35%), rgba(var(--gold-rgb), 0.11), transparent 62%);
-  transition: background-position 0.2s;
+  background: radial-gradient(520px circle at 78% 35%, rgba(var(--gold-rgb), 0.06), transparent 62%);
 }
 
 /* "Clean lines." glimmar som polerad mässing */
@@ -564,7 +563,7 @@ textarea { resize: vertical; min-height: 120px; }
     padding-right: 0.08em;
     background: linear-gradient(100deg, var(--gold) 0%, var(--gold-light) 28%, #fff3dc 50%, var(--gold-light) 72%, var(--gold) 100%);
     background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: uc-shimmer 6s linear infinite;
+    animation: uc-shimmer 14s linear infinite;
   }
 }
 @keyframes uc-shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
@@ -583,7 +582,7 @@ textarea { resize: vertical; min-height: 120px; }
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
   background: conic-gradient(from var(--beam), transparent 0 70%, var(--gold-light) 84%, #fff3dc 88%, transparent 94%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: uc-beam 7s linear infinite;
+  animation: uc-beam 16s linear infinite;
 }
 @keyframes uc-beam { to { --beam: 360deg; } }
 .pole { display: flex; flex-direction: column; align-items: center; width: 30%; height: 74%; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.6)); }
@@ -596,7 +595,7 @@ textarea { resize: vertical; min-height: 120px; }
   position: relative; flex: 1; width: 100%; margin: -1px 0; overflow: hidden; border-radius: 6px;
   background: repeating-linear-gradient(45deg, var(--red) 0 20px, #f4f1ea 20px 40px, var(--blue) 40px 60px, #f4f1ea 60px 80px);
   background-size: 100% 113.137px;
-  animation: uc-pole 2.4s linear infinite;
+  animation: uc-pole 7s linear infinite;
 }
 /* Rund glascylinder: skugga i kanterna och en glansrand */
 .pole-tube::after { content: ""; position: absolute; inset: 0;
@@ -606,17 +605,17 @@ textarea { resize: vertical; min-height: 120px; }
 /* "Öppet nu": pulserande grön prick (script.js sätter .is-open) */
 .hero-badge { z-index: 2; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); background: rgba(36, 35, 34, 0.85); }
 .hero-badge.is-open span { display: flex; align-items: center; gap: 0.5rem; }
-.hero-badge.is-open span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3ccf7a; animation: uc-pulse 2s ease-in-out infinite; }
+.hero-badge.is-open span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3ccf7a; animation: uc-pulse 3s ease-in-out infinite; }
 @keyframes uc-pulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(60, 207, 122, 0.18), 0 0 8px rgba(60, 207, 122, 0.7); } 50% { box-shadow: 0 0 0 6px rgba(60, 207, 122, 0.05), 0 0 14px rgba(60, 207, 122, 1); } }
 
 /* Randen rör sig som en riktig barberarstolpe */
-.pole-stripe { background-size: 90.51px 100%; animation: uc-stripe 2.4s linear infinite; }
+.pole-stripe { background-size: 90.51px 100%; animation: uc-stripe 7s linear infinite; }
 @keyframes uc-stripe { to { background-position: 90.51px 0; } }
 
 /* Rullande rad med tjänsterna */
 .ticker { overflow: hidden; padding: 1.1rem 0; background: var(--deep); border-bottom: 1px solid var(--line);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.ticker-track { display: flex; width: max-content; animation: uc-ticker 45s linear infinite; }
+.ticker-track { display: flex; width: max-content; animation: uc-ticker 110s linear infinite; }
 .ticker span { display: flex; align-items: center; white-space: nowrap; font-family: var(--font-head); font-style: italic; font-weight: 500; font-size: 1.55rem; color: var(--gold); }
 .ticker span::after { content: "\2726"; margin: 0 1.75rem; font-style: normal; font-size: 0.7rem; color: rgba(var(--gold-rgb), 0.55); }
 @keyframes uc-ticker { to { transform: translateX(-50%); } }
@@ -625,7 +624,7 @@ textarea { resize: vertical; min-height: 120px; }
 .price-list, .steps li, .facts, .gallery-item { position: relative; }
 .card::after, .price-list::after, .steps li::after, .facts::after, .gallery-item::after {
   content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(var(--gold-rgb), 0.95), rgba(var(--gold-rgb), 0.15) 45%, transparent 70%);
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(var(--gold-rgb), 0.5), rgba(var(--gold-rgb), 0.08) 45%, transparent 70%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
   opacity: 0; transition: opacity 0.35s;
 }
@@ -639,7 +638,7 @@ textarea { resize: vertical; min-height: 120px; }
   background:
     linear-gradient(160deg, var(--surface-2), var(--surface)) padding-box,
     conic-gradient(from var(--beam), rgba(var(--gold-rgb), 0.35) 0 62%, var(--gold-light) 80%, #fff3dc 84%, rgba(var(--gold-rgb), 0.35) 96%) border-box;
-  animation: uc-beam 6s linear infinite;
+  animation: uc-beam 14s linear infinite;
 }
 
 /* Stegen: en guldlinje ritas fram när de dyker upp */
